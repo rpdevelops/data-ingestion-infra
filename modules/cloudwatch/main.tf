@@ -7,6 +7,36 @@ terraform {
   }
 }
 
+# CloudWatch Log Group for API
+resource "aws_cloudwatch_log_group" "api" {
+  name              = "/ecs/${var.project_name}-api"
+  retention_in_days = var.log_retention_days
+
+  tags = {
+    Name = "${var.project_name}-api-logs"
+  }
+}
+
+# CloudWatch Log Group for Worker
+resource "aws_cloudwatch_log_group" "worker" {
+  name              = "/ecs/${var.project_name}-worker"
+  retention_in_days = var.log_retention_days
+
+  tags = {
+    Name = "${var.project_name}-worker-logs"
+  }
+}
+
+# CloudWatch Log Group for Frontend
+resource "aws_cloudwatch_log_group" "frontend" {
+  name              = "/ecs/${var.project_name}-frontend"
+  retention_in_days = var.log_retention_days
+
+  tags = {
+    Name = "${var.project_name}-frontend-logs"
+  }
+}
+
 # CloudWatch Alarm for DLQ messages
 resource "aws_cloudwatch_metric_alarm" "dlq_messages" {
   alarm_name          = "${var.project_name}-dlq-messages"

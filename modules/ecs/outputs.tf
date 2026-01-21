@@ -22,3 +22,13 @@ output "frontend_service_id" {
   description = "Frontend ECS Service ID"
   value       = aws_ecs_service.frontend.id
 }
+
+output "api_service_name" {
+  description = "API ECS Service name"
+  value       = aws_ecs_service.api.name
+}
+
+output "frontend_service_name" {
+  description = "Frontend ECS Service name"
+  value       = aws_ecs_service.frontend.name
+}

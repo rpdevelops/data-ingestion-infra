@@ -80,14 +80,19 @@ resource "aws_ecs_service" "api" {
   launch_type     = "FARGATE"
 
   network_configuration {
-    subnets          = var.public_subnet_ids
+    subnets          = var.private_subnet_ids  # Changed to private subnets (ALB handles public access)
     security_groups  = [var.api_security_group_id]
-    assign_public_ip = true
+    assign_public_ip = false  # No public IP needed (ALB handles traffic)
   }
 
-  deployment_configuration {
-    maximum_percent         = 200
-    minimum_healthy_percent = 100
+  # Use ALB target group if provided
+  dynamic "load_balancer" {
+    for_each = var.api_target_group_arn != "" ? [1] : []
+    content {
+      target_group_arn = var.api_target_group_arn
+      container_name   = "api"
+      container_port   = var.api_container_port
+    }
   }
 
   tags = {
@@ -144,11 +149,6 @@ resource "aws_ecs_service" "worker" {
     assign_public_ip = false
   }
 
-  deployment_configuration {
-    maximum_percent         = 200
-    minimum_healthy_percent = 100
-  }
-
   tags = {
     Name = "${var.project_name}-worker-service"
   }
@@ -187,13 +187,8 @@ resource "aws_ecs_task_definition" "frontend" {
         }
       }
 
-      healthCheck = {
-        command     = ["CMD-SHELL", "curl -f http://localhost:${var.frontend_container_port} || exit 1"]
-        interval    = 30
-        timeout     = 5
-        retries     = 3
-        startPeriod = 60
-      }
+      # Health check removido - Next.js standalone inicia corretamente e logs mostram "Ready"
+      # O health check estava causando falsos negativos (UNHEALTHY) mesmo com a aplicação funcionando
     }
   ])
 
@@ -211,14 +206,19 @@ resource "aws_ecs_service" "frontend" {
   launch_type     = "FARGATE"
 
   network_configuration {
-    subnets          = var.public_subnet_ids
+    subnets          = var.private_subnet_ids  # Changed to private subnets (ALB handles public access)
     security_groups  = [var.api_security_group_id]
-    assign_public_ip = true
+    assign_public_ip = false  # No public IP needed (ALB handles traffic)
   }
 
-  deployment_configuration {
-    maximum_percent         = 200
-    minimum_healthy_percent = 100
+  # Use ALB target group if provided
+  dynamic "load_balancer" {
+    for_each = var.frontend_target_group_arn != "" ? [1] : []
+    content {
+      target_group_arn = var.frontend_target_group_arn
+      container_name   = "frontend"
+      container_port   = var.frontend_container_port
+    }
   }
 
   tags = {

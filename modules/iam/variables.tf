@@ -17,3 +17,9 @@ variable "cognito_user_pool_arn" {
   description = "Cognito User Pool ARN"
   type        = string
 }
+
+variable "secrets_manager_arns" {
+  description = "List of Secrets Manager ARNs that ECS tasks need access to"
+  type        = list(string)
+  default     = []
+}

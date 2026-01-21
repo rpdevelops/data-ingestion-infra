@@ -170,3 +170,119 @@ variable "cloudwatch_log_retention_days" {
   type        = number
   default     = 30
 }
+
+# ECS/ECR Variables (optional - for AWS deployment)
+variable "enable_ecs" {
+  description = "Enable ECS Fargate deployment (false for local development)"
+  type        = bool
+  default     = false
+}
+
+variable "enable_ecr" {
+  description = "Enable ECR repositories (false for local development)"
+  type        = bool
+  default     = false
+}
+
+# ECS Configuration
+variable "api_cpu" {
+  description = "CPU units for API (256, 512, 1024, etc.)"
+  type        = number
+  default     = 256
+}
+
+variable "api_memory" {
+  description = "Memory for API in MB"
+  type        = number
+  default     = 512
+}
+
+variable "api_container_port" {
+  description = "Container port for API"
+  type        = number
+  default     = 8000
+}
+
+variable "api_desired_count" {
+  description = "Desired number of API tasks"
+  type        = number
+  default     = 1
+}
+
+variable "worker_cpu" {
+  description = "CPU units for Worker (256, 512, 1024, etc.)"
+  type        = number
+  default     = 256
+}
+
+variable "worker_memory" {
+  description = "Memory for Worker in MB"
+  type        = number
+  default     = 512
+}
+
+variable "worker_desired_count" {
+  description = "Desired number of Worker tasks"
+  type        = number
+  default     = 1
+}
+
+variable "frontend_cpu" {
+  description = "CPU units for Frontend (256, 512, 1024, etc.)"
+  type        = number
+  default     = 256
+}
+
+variable "frontend_memory" {
+  description = "Memory for Frontend in MB"
+  type        = number
+  default     = 512
+}
+
+variable "frontend_container_port" {
+  description = "Container port for Frontend"
+  type        = number
+  default     = 3000
+}
+
+variable "frontend_desired_count" {
+  description = "Desired number of Frontend tasks"
+  type        = number
+  default     = 1
+}
+
+variable "api_image_tag" {
+  description = "Image tag for API"
+  type        = string
+  default     = "latest"
+}
+
+variable "worker_image_tag" {
+  description = "Image tag for Worker"
+  type        = string
+  default     = "latest"
+}
+
+variable "frontend_image_tag" {
+  description = "Image tag for Frontend"
+  type        = string
+  default     = "latest"
+}
+
+variable "enable_container_insights" {
+  description = "Enable CloudWatch Container Insights"
+  type        = bool
+  default     = false
+}
+
+variable "enable_alb" {
+  description = "Enable Application Load Balancer"
+  type        = bool
+  default     = false
+}
+
+variable "acm_certificate_arn" {
+  description = "ACM certificate ARN for HTTPS. Leave empty to use HTTP only or create certificate manually."
+  type        = string
+  default     = ""
+}

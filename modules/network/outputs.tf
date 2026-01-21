@@ -18,6 +18,11 @@ output "api_security_group_id" {
   value       = aws_security_group.api.id
 }
 
+output "alb_security_group_id" {
+  description = "Security group ID for ALB"
+  value       = aws_security_group.alb.id
+}
+
 output "worker_security_group_id" {
   description = "Security group ID for Worker"
   value       = aws_security_group.worker.id

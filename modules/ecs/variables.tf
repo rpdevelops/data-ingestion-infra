@@ -195,3 +195,15 @@ variable "enable_container_insights" {
   type        = bool
   default     = false
 }
+
+variable "api_target_group_arn" {
+  description = "Target group ARN for API service"
+  type        = string
+  default     = ""
+}
+
+variable "frontend_target_group_arn" {
+  description = "Target group ARN for Frontend service"
+  type        = string
+  default     = ""
+}

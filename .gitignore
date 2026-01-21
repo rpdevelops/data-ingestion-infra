@@ -29,9 +29,16 @@ terraform.rc
 # Ignore any environment-specific files
 envs/*.tfvars
 envs/*.tfvars.json
+envs/
 
 # Ignore any files with sensitive information
 *.pem
 *.key
 *secrets*
 *credentials*
+
+# Terraform plan files
+tfplan
+*.tfplan
+
+docs/

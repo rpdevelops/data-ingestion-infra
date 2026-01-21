@@ -106,3 +106,79 @@ output "local_development_env_vars" {
   }
   sensitive = false
 }
+
+# ECR Outputs (when enabled)
+output "ecr_api_repository_url" {
+  description = "ECR repository URL for API"
+  value       = var.enable_ecr ? module.ecr[0].api_repository_url : null
+}
+
+output "ecr_worker_repository_url" {
+  description = "ECR repository URL for Worker"
+  value       = var.enable_ecr ? module.ecr[0].worker_repository_url : null
+}
+
+output "ecr_frontend_repository_url" {
+  description = "ECR repository URL for Frontend"
+  value       = var.enable_ecr ? module.ecr[0].frontend_repository_url : null
+}
+
+# ECS Outputs (when enabled)
+output "ecs_cluster_id" {
+  description = "ECS Cluster ID"
+  value       = var.enable_ecs ? module.ecs[0].cluster_id : null
+}
+
+output "ecs_cluster_arn" {
+  description = "ECS Cluster ARN"
+  value       = var.enable_ecs ? module.ecs[0].cluster_arn : null
+}
+
+output "ecs_api_service_id" {
+  description = "API ECS Service ID"
+  value       = var.enable_ecs ? module.ecs[0].api_service_id : null
+}
+
+output "ecs_worker_service_id" {
+  description = "Worker ECS Service ID"
+  value       = var.enable_ecs ? module.ecs[0].worker_service_id : null
+}
+
+output "ecs_frontend_service_id" {
+  description = "Frontend ECS Service ID"
+  value       = var.enable_ecs ? module.ecs[0].frontend_service_id : null
+}
+
+# Secrets Manager Outputs
+output "database_url_secret_arn" {
+  description = "ARN of the database URL secret in Secrets Manager"
+  value       = aws_secretsmanager_secret.database_url.arn
+  sensitive   = true
+}
+
+output "database_url_secret_name" {
+  description = "Name of the database URL secret in Secrets Manager"
+  value       = aws_secretsmanager_secret.database_url.name
+}
+
+# ECS Service Names (for getting public IPs)
+output "ecs_api_service_name" {
+  description = "API ECS Service name (use this to get public IPs via AWS CLI)"
+  value       = var.enable_ecs ? module.ecs[0].api_service_name : null
+}
+
+output "ecs_frontend_service_name" {
+  description = "Frontend ECS Service name (use this to get public IPs via AWS CLI)"
+  value       = var.enable_ecs ? module.ecs[0].frontend_service_name : null
+}
+
+# ALB Outputs (when enabled)
+output "alb_dns_name" {
+  description = "DNS name of the Application Load Balancer"
+  value       = var.enable_ecs && var.enable_alb ? module.alb[0].alb_dns_name : null
+}
+
+output "alb_zone_id" {
+  description = "Zone ID of the Application Load Balancer"
+  value       = var.enable_ecs && var.enable_alb ? module.alb[0].alb_zone_id : null
+}
